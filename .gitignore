@@ -1,0 +1,5 @@
+.formatter-tools/
+node_modules/
+.prettier-cache
+.DS_Store
+Thumbs.db
