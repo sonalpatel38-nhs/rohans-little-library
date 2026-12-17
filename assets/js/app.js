@@ -42,7 +42,7 @@ function showNotices(notices) {
 function render() {
   const shelfBooks = books.filter((book) => book.shelf === shelf);
   count.textContent = shelfBooks.length;
-  countLabel.textContent = shelfBooks.length === 1 ? "little book" : "little books";
+  countLabel.textContent = shelfBooks.length === 1 ? "book" : "books";
   const query = search.value.trim().toLocaleLowerCase();
   const visible = shelfBooks.filter((book) => {
     const matchesSearch = `${book.title} ${book.author || ""}`.toLocaleLowerCase().includes(query);

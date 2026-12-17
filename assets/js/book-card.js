@@ -15,8 +15,7 @@ export function makeBook(book, index) {
   cover.setAttribute("aria-hidden", "true");
   cover.append(
     textElement("span", "cover-title", book.title),
-    textElement("span", "cover-decoration", ["✳", "☾", "✿", "☼", "✦", "❋"][index % 6]),
-    textElement("span", "cover-author", book.author || "A LITTLE STORY"),
+    textElement("span", "cover-author", book.author || ""),
   );
   if (book.cover) {
     try {
@@ -38,9 +37,21 @@ export function makeBook(book, index) {
   }
   coverWrap.append(cover);
   if (book.favourite) {
-    const heart = textElement("span", "favourite-badge", "♥");
+    const heart = document.createElement("span");
+    heart.className = "favourite-badge";
     heart.setAttribute("role", "img");
     heart.setAttribute("aria-label", "Favourite");
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "currentColor");
+    icon.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute(
+      "d",
+      "M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z",
+    );
+    icon.append(path);
+    heart.append(icon);
     coverWrap.append(heart);
   }
   const meta = document.createElement("div");
