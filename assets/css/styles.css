@@ -608,7 +608,10 @@ h1, h2, h3, p {
 }
 
 .book-meta .book-notes {
-  line-height: 1.5;
+  font-family: "Lora", Georgia, serif;
+  font-size: 11.5px;
+  font-style: italic;
+  line-height: 1.55;
 }
 
 .notice {
